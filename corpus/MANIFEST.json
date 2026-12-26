@@ -1,0 +1,18 @@
+{
+  "name": "VulnScope C vulnerability micro-benchmark",
+  "description": "Minimal, self-contained reproductions of ten common C vulnerability classes (by CWE). Each 'vulnerable' sample contains exactly one primary bug class; each 'fixed' sample is the remediated counterpart and must produce no findings. All samples are original teaching examples written for this project.",
+  "version": "1.0",
+  "license": "MIT",
+  "samples": [
+    {"id": 1,  "file": "vulnerable/01_untrusted_env.c",      "rule": "untrusted-env",          "cwe": "CWE-807", "title": "Security decision on an untrusted environment value"},
+    {"id": 2,  "file": "vulnerable/02_toctou_race.c",        "rule": "toctou",                 "cwe": "CWE-367", "title": "TOCTOU race (check/create then privileged use)"},
+    {"id": 3,  "file": "vulnerable/03_path_traversal.c",     "rule": "path-traversal",         "cwe": "CWE-22",  "title": "Path traversal via unsanitised argv"},
+    {"id": 4,  "file": "vulnerable/04_command_injection.c",  "rule": "command-injection",      "cwe": "CWE-78",  "title": "Command injection with a bypassable blocklist", "fixed": "fixed/04_exec_novuln_fixed.c"},
+    {"id": 5,  "file": "vulnerable/05_global_overflow.c",    "rule": "unbounded-copy",         "cwe": "CWE-120", "title": "Global buffer overflow defeating an access() check", "fixed": "fixed/05_global_overflow_fixed.c"},
+    {"id": 6,  "file": "vulnerable/06_integer_overflow.c",   "rule": "integer-overflow",       "cwe": "CWE-190", "title": "unsigned short wraparound feeding alloca()"},
+    {"id": 7,  "file": "vulnerable/07_off_by_one.c",         "rule": "off-by-one",             "cwe": "CWE-193", "title": "Off-by-one (> vs >=) cascading to stack overflow", "fixed": "fixed/07_off_by_one_fixed.c"},
+    {"id": 8,  "file": "vulnerable/08_format_string.c",      "rule": "format-string",          "cwe": "CWE-134", "title": "Externally-controlled format string (%n write)", "fixed": "fixed/08_format_string_fixed.c"},
+    {"id": 9,  "file": "vulnerable/09_dangling_pointer.c",   "rule": "dangling-stack-pointer", "cwe": "CWE-562", "title": "Return of a stack address (use-after-return)"},
+    {"id": 10, "file": "vulnerable/10_network_overflow.c",   "rule": "network-recv-overflow",  "cwe": "CWE-121", "title": "Unbounded network read into a stack buffer", "fixed": "fixed/10_network_fixed.c"}
+  ]
+}

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vulnscope"
+version = "0.1.0"
+description = "Teaching-grade static + symbolic analyzer for C memory-safety and injection vulnerabilities."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Sharif U. Danish"}]
+keywords = ["security", "static-analysis", "symbolic-execution", "C", "vulnerability", "taint"]
+dependencies = ["pycparser>=2.21"]
+
+[project.optional-dependencies]
+solver = ["z3-solver>=4.12"]
+test = ["pytest>=7"]
+
+[project.scripts]
+vulnscope = "vulnscope.cli:main"
+
+[tool.setuptools]
+packages = ["vulnscope"]
+
+[tool.setuptools.package-data]
+vulnscope = ["fake_libc_include/**/*.h", "fake_libc_include/*.h"]
