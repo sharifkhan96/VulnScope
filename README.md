@@ -17,6 +17,15 @@ seed for research into lightweight, education-oriented vulnerability detection.
 
 ---
 
+## Motivation
+
+VulnScope was motivated by the **Security Engineering** module of my MSc in Computer
+Science at **King's College London**. I built it to explore the module's subject in
+practice: how common C vulnerabilities arise, how a tool can find them, and how to explain
+and fix them.
+
+---
+
 ## What it detects
 
 | Rule | CWE | Bug class |
